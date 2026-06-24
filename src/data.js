@@ -2,7 +2,7 @@
 // Images are served locally from /public/images.
 const img = (name) => `/images/${name}`;
 
-export const LOGO = img("fea35882b_AdeoSpacelogo11.png");
+export const LOGO = img("adeospace-logo.png");
 
 // Hero -----------------------------------------------------------------------
 export const heroWords = ["Brand.", "Strategy.", "AI.", "Execution."];

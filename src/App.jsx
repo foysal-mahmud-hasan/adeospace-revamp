@@ -12,7 +12,16 @@ import Team from "./components/Team";
 import Engagement from "./components/Engagement";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import { WaveDarkToLight, WaveLightToDark } from "./components/Waves";
+import { Wave } from "./components/Waves";
+
+// Section edge colours (the exact gradient endpoints that touch each wave) so
+// the dividers blend with zero seam.
+const DARK = "#050F14"; // Approach/Stats bottom, CaseStudies/Team top
+const NAVY = "#091520"; // Team bottom, Contact top
+const LIGHT_F0 = "#F0FAFA"; // Ecosystem top
+const LIGHT_E8 = "#E8F7F7"; // Clients top, Engagement top
+const LIGHT_E4 = "#E4F5F5"; // Services/Sectors bottom
+const LIGHT_E6 = "#E6F5F5"; // Engagement bottom
 
 export default function App() {
   return (
@@ -21,20 +30,20 @@ export default function App() {
       <Header />
       <Hero />
       <Approach />
-      <WaveDarkToLight />
+      <Wave top={DARK} bottom={LIGHT_E8} shape="a" />
       <Clients />
       <Services />
-      <WaveLightToDark />
+      <Wave top={LIGHT_E4} bottom={DARK} shape="b" />
       <CaseStudies />
       <Stats />
-      <WaveDarkToLight />
+      <Wave top={DARK} bottom={LIGHT_F0} shape="a" />
       <Ecosystem />
       <Sectors />
-      <WaveLightToDark />
+      <Wave top={LIGHT_E4} bottom={DARK} shape="b" />
       <Team />
-      <WaveDarkToLight />
+      <Wave top={NAVY} bottom={LIGHT_E8} shape="a" />
       <Engagement />
-      <WaveLightToDark />
+      <Wave top={LIGHT_E6} bottom={NAVY} shape="b" />
       <Contact />
       <Footer />
     </div>
