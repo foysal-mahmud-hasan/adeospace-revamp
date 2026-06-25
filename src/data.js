@@ -481,7 +481,7 @@ export const ventureLinks = [
 ];
 
 export const contactDetails = {
-  email: "hello@adeospace.com",
+  email: "hello@adeospace.co.uk",
   phone: "+880 1832 311826",
   location: "Dhaka, Bangladesh",
 };

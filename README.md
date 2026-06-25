@@ -39,10 +39,11 @@ src/
 ## Contact form
 
 The original form wrote to Base44's `ContactSubmission` database. That dependency is
-removed. Out of the box the form stores submissions in `localStorage` so nothing is lost.
-To forward submissions to a real backend, copy `.env.example` to `.env` and set
-`VITE_CONTACT_ENDPOINT` to any endpoint (e.g. a Formspree URL or your own API). The
-submission is POSTed there as JSON.
+removed. The "Start a Conversation" form now POSTs to the clouvie-backend endpoint
+(`https://backend.clouvie.com/api/adeospace/contact`, Laravel + Resend), which emails the
+submission to **hello@adeospace.co.uk** and sends the visitor an auto-reply. A copy is
+also kept in `localStorage` so nothing is ever silently lost. To point the form at a
+different backend, copy `.env.example` to `.env` and set `VITE_CONTACT_ENDPOINT`.
 
 ## Notes
 

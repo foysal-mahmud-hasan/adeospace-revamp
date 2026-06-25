@@ -6,12 +6,12 @@
 // submissions in localStorage so nothing is lost), and can optionally forward
 // to any HTTP endpoint or form service you choose.
 //
-// To wire up a real backend, set VITE_CONTACT_ENDPOINT in a .env file, e.g.:
-//   VITE_CONTACT_ENDPOINT=https://formspree.io/f/yourid
-//   VITE_CONTACT_ENDPOINT=https://your-api.example.com/contact
-// The submission is POSTed there as JSON.
+// Submissions are emailed to hello@adeospace.co.uk via the clouvie-backend
+// (Laravel + Resend) endpoint below. Override with VITE_CONTACT_ENDPOINT in a
+// .env file to point at a different backend if needed.
 
-const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT;
+const DEFAULT_ENDPOINT = "https://backend.clouvie.com/api/adeospace/contact";
+const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || DEFAULT_ENDPOINT;
 
 export async function submitContact(submission) {
   const record = { ...submission, created_at: new Date().toISOString() };
